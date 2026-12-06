@@ -221,25 +221,45 @@
     linear-gradient(to left, rgb(24 22 18 / .36) 0%, transparent 16%, transparent 84%, rgb(24 22 18 / .52) 100%);
 }
 
-.about-playback-toggle {
+.about-media-controls {
   position: absolute;
-  inset: auto auto var(--space-2) var(--space-2);
+  inset-block-end: var(--space-2);
+  inset-inline-end: var(--space-2);
   z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.about-media-control {
   display: grid;
   place-items: center;
+  min-width: 44px;
+  min-height: 44px;
   width: 44px;
   height: 44px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
   color: var(--ivory);
-  background: rgb(17 16 14 / .74);
+  background: rgb(17 16 14 / .78);
   backdrop-filter: blur(10px);
-  opacity: .78;
+  opacity: .9;
+  touch-action: manipulation;
   transition: opacity var(--duration-micro) var(--ease-editorial), border-color var(--duration-micro) var(--ease-editorial), color var(--duration-micro) var(--ease-editorial), background-color var(--duration-micro) var(--ease-editorial);
 }
-.about-playback-toggle svg {
-  width: 17px;
-  height: 17px;
+.about-media-control svg {
+  width: 18px;
+  height: 18px;
+}
+.about-media-control:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 3px;
+}
+.about-sound-toggle[aria-pressed="true"] {
+  opacity: 1;
+  border-color: var(--gold-line);
+  color: var(--gold-soft);
 }
 
 /* Continuous bottom gradient bridge feeding into Library's var(--surface-library) ground */
@@ -308,7 +328,7 @@
 @media (hover: hover) and (pointer: fine) {
   .about-cta:hover { border-color: var(--gold); background: var(--gold); color: var(--ink); }
   .about-cta:hover .about-cta-arrow { background: var(--ink); color: var(--gold); transform: translateX(-2px); }
-  .about-playback-toggle:hover { opacity: 1; border-color: var(--gold-line); color: var(--gold-soft); }
+  .about-media-control:hover { opacity: 1; border-color: var(--gold-line); color: var(--gold-soft); }
 }
 
 /* Tablet: 768px - 1279px */
@@ -377,6 +397,10 @@
   }
   .about-word {
     opacity: 1;
+    transition: none;
+  }
+  .about-media-control,
+  .about-media-control svg {
     transition: none;
   }
   .about-exit-bridge {

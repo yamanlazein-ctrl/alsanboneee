@@ -258,8 +258,8 @@ export default function Home() {
             <div className="hero-stage">
               <div className="hero-copy" ref={copy}>
                 <h1 id="hero-title" tabIndex={-1}>
-                  <span className="hero-title-line"><span>الشيخ محمد علي</span></span>{' '}
-                  <span className="hero-title-line"><span>الصابوني</span></span>
+                  <span className="hero-title-part hero-title-primary">الشيخ محمد علي</span>{' '}
+                  <span className="hero-title-part hero-title-accent">الصابوني</span>
                 </h1>
                 <div className="hero-title-ornament entrance-rise" aria-hidden="true">
                   <span className="hero-ornament-diamond" />
@@ -277,12 +277,12 @@ export default function Home() {
                   <img src="/images/portrait-760.webp" {...portraitImages} alt={siteName} width={1165} height={1350} loading="eager" decoding="async" fetchPriority="high" />
                 </div>
               </div>
+              <a className="scroll-cue" href="#about">
+                <span className="scroll-line" aria-hidden="true" />
+                <span>اكتشف السيرة والمسيرة</span>
+                <Icon name="down" />
+              </a>
             </div>
-            <a className="scroll-cue" href="#about">
-              <span className="scroll-line" aria-hidden="true" />
-              <span>اكتشف السيرة والمسيرة</span>
-              <Icon name="down" />
-            </a>
           </div>
           <div ref={heroShade} className="hero-end-shade" aria-hidden="true" />
         </section>

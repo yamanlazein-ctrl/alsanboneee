@@ -13,10 +13,12 @@ export function useArchivalPlayback({ visible, enabled, reduced }: {
   const player = useRef<Player | null>(null);
   const loading = useRef(false);
   const request = useRef<{ play: boolean; explicit: boolean }>({ play: true, explicit: false });
+  const mutedRef = useRef(true);
   const [attempt, setAttempt] = useState(0);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [hasPlayed, setHasPlayed] = useState(false);
+  const [muted, setMuted] = useState(true);
   const shouldLoad = enabled || attempt > 0;
 
   useEffect(() => {
@@ -37,6 +39,8 @@ export function useArchivalPlayback({ visible, enabled, reduced }: {
       iframe?.remove();
       instance = undefined;
       iframe = undefined;
+      mutedRef.current = true;
+      setMuted(true);
       setReady(false);
       setPlaying(false);
       setHasPlayed(false);
@@ -69,7 +73,8 @@ export function useArchivalPlayback({ visible, enabled, reduced }: {
             window.clearTimeout(timeout);
             player.current = target;
             loading.current = false;
-            target.mute();
+            if (mutedRef.current) target.mute();
+            else target.unMute();
             setReady(true);
           },
           onStateChange({ data }) {
@@ -97,12 +102,26 @@ export function useArchivalPlayback({ visible, enabled, reduced }: {
   }, [attempt, shouldLoad]);
 
   useEffect(() => {
-    if (!ready) return;
     function synchronize() {
-      if (visible && !document.hidden && request.current.play && (!reduced || request.current.explicit)) {
-        player.current?.playVideo();
+      const active = visible && !document.hidden;
+      if (!active) {
+        if (!mutedRef.current) {
+          mutedRef.current = true;
+          setMuted(true);
+        }
+        if (ready && player.current) {
+          player.current.mute();
+          player.current.pauseVideo();
+        }
+        return;
+      }
+      if (!ready || !player.current) return;
+      if (mutedRef.current) player.current.mute();
+      else player.current.unMute();
+      if (request.current.play && (!reduced || request.current.explicit)) {
+        player.current.playVideo();
       } else {
-        player.current?.pauseVideo();
+        player.current.pauseVideo();
       }
     }
     synchronize();
@@ -121,5 +140,23 @@ export function useArchivalPlayback({ visible, enabled, reduced }: {
     }
   }
 
-  return { host, hasPlayed: ready && hasPlayed, playing, togglePlayback };
+  function toggleMute() {
+    const nextMuted = !mutedRef.current;
+    mutedRef.current = nextMuted;
+    setMuted(nextMuted);
+    if (!nextMuted) {
+      request.current.explicit = true;
+      request.current.play = true;
+      if (ready && player.current) {
+        player.current.unMute();
+        if (!playing) player.current.playVideo();
+      } else if (!loading.current) {
+        setAttempt((current) => current + 1);
+      }
+    } else if (ready && player.current) {
+      player.current.mute();
+    }
+  }
+
+  return { host, hasPlayed: ready && hasPlayed, playing, muted, togglePlayback, toggleMute };
 }

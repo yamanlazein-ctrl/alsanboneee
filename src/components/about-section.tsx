@@ -272,15 +272,26 @@ export function AboutSection({ ref, onBiography }: { ref: Ref<AboutFrame>; onBio
               />
             </div>
             <div className="about-media-shade" aria-hidden="true" />
-            <button
-              type="button"
-              className="about-playback-toggle"
-              aria-label={archive.playing ? 'إيقاف التسجيل مؤقتاً' : 'تشغيل التسجيل'}
-              aria-pressed={!archive.playing}
-              onClick={archive.togglePlayback}
-            >
-              <Icon name={archive.playing ? 'pause' : 'play'} />
-            </button>
+            <div className="about-media-controls">
+              <button
+                type="button"
+                className="about-media-control about-playback-toggle"
+                aria-label={archive.playing ? 'إيقاف التسجيل مؤقتاً' : 'تشغيل التسجيل'}
+                aria-pressed={!archive.playing}
+                onClick={archive.togglePlayback}
+              >
+                <Icon name={archive.playing ? 'pause' : 'play'} />
+              </button>
+              <button
+                type="button"
+                className="about-media-control about-sound-toggle"
+                aria-label={archive.muted ? 'تشغيل الصوت' : 'كتم الصوت'}
+                aria-pressed={!archive.muted}
+                onClick={archive.toggleMute}
+              >
+                <Icon name={archive.muted ? 'volumeOff' : 'volume'} />
+              </button>
+            </div>
           </div>
         </div>
       </div>
